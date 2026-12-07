@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  outputFileTracingIncludes: {
+    "/api/submit": ["./questions/**/*"],
+    "/problems": ["./questions/**/*"],
+    "/problems/[slug]": ["./questions/**/*"],
+  },
   turbopack: {
     rules: {
       "*.css": {
