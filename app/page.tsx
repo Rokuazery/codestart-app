@@ -36,7 +36,7 @@ function WelcomeMessage({ name }: { name: string }) {
       <div>
         <p className="text-sm opacity-70">Halo, {name}</p>
         <h1 className="mt-2 text-2xl font-semibold leading-snug">
-          Belajar bareng yuk bersama kami mahasiswa Computer Science BINUS University!
+          Belajar bareng yuk bersama kami mahasiswa Computer Science @BINUS University!
         </h1>
       </div>
       <div className="flex flex-wrap gap-2">

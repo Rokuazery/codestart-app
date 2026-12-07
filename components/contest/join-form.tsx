@@ -66,7 +66,7 @@ export function JoinForm() {
 
       {issuedCode ? (
         <p className="text-sm">
-          Rejoin code: <span className="font-mono">{issuedCode}</span>
+          Rejoin code: <span className="font-mono">{issuedCode}</span> <span>(Simpan di Notepad)</span>
         </p>
       ) : null}
       {issuedCode ? (
