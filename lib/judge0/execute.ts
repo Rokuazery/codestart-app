@@ -89,6 +89,7 @@ async function createSubmission(sourceCode: string, stdin: string, languageId: n
     method: "POST",
     body: JSON.stringify({
       language_id: languageId,
+       "compiler_options": "-lm",
       source_code: encode(sourceCode),
       stdin: encode(stdin),
     }),
@@ -160,7 +161,7 @@ export async function executeBatch(sourceCode: string, cases: BatchCase[]): Prom
     body: JSON.stringify({
       submissions: cases.map((item) => ({
         language_id: C_LANGUAGE_ID,
-        source_code: encode(sourceCode),
+        source_code: encode(sourceCode),"compiler_options": "-lm",
         stdin: encode(item.stdin),
         expected_output: encode(item.expectedOutput),
       })),
