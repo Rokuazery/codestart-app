@@ -50,14 +50,19 @@ function readPairs(directory: string): Sample[] {
     });
 }
 
+const DIFFICULTY_RANK: Record<Difficulty, number> = { easy: 0, medium: 1, hard: 2 };
+
 export function listProblems(): Problem[] {
   if (!fs.existsSync(QUESTIONS_DIR)) return [];
   return fs
     .readdirSync(QUESTIONS_DIR, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name)
-    .sort()
-    .map((slug) => readProblem(slug));
+    .map((entry) => readProblem(entry.name))
+    .sort(
+      (left, right) =>
+        (left.difficulty ? DIFFICULTY_RANK[left.difficulty] : 3) - (right.difficulty ? DIFFICULTY_RANK[right.difficulty] : 3) ||
+        left.title.localeCompare(right.title),
+    );
 }
 
 export function readProblem(slug: string): Problem {

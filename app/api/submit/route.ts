@@ -1,6 +1,7 @@
+import { retainContestantSources } from "@/lib/contest/admin-board";
+import { contestWindow, getSession } from "@/lib/contest/session";
 import { executeBatch, Judge0Error, verdictFromCases } from "@/lib/judge0/execute";
 import { readHiddenTests } from "@/lib/problems/load";
-import { contestWindow, getSession } from "@/lib/contest/session";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 const MAX_SOURCE_CHARS = 64 * 1024;
@@ -66,8 +67,12 @@ export async function POST(request: Request) {
       tests.map((test) => ({ stdin: test.input, expectedOutput: test.output })),
     );
     const outcome = verdictFromCases(results);
-    const { error: updateError } = await supabase.from("submissions").update({ verdict: outcome.verdict }).eq("id", submissionId);
+    const { error: updateError } = await supabase
+      .from("submissions")
+      .update({ verdict: outcome.verdict, source_code: sourceCode })
+      .eq("id", submissionId);
     if (updateError) throw new Error("update");
+    await retainContestantSources(session.id);
 
     const { count } = await supabase
       .from("submissions")

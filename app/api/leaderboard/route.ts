@@ -10,6 +10,10 @@ type Cache = {
 let cache: Cache | null = null;
 const CACHE_MS = 15_000;
 
+export function clearLeaderboardCache(): void {
+  cache = null;
+}
+
 export async function GET() {
   const now = Date.now();
   if (cache && now - cache.at < CACHE_MS) {
@@ -42,8 +46,15 @@ export async function GET() {
       startsAt,
       new Set(listProblems().filter((problem) => problem.bonus).map((problem) => problem.slug)),
     );
-    cache = { at: now, rows };
-    return Response.json({ rows }, { headers: { "Cache-Control": "public, max-age=15" } });
+    const published = rows.map((row) => ({
+      rank: row.rank,
+      name: row.name,
+      solved: row.solved,
+      penalty: row.penalty,
+      bonus: row.bonus,
+    }));
+    cache = { at: now, rows: published };
+    return Response.json({ rows: published }, { headers: { "Cache-Control": "public, max-age=15" } });
   } catch {
     return Response.json({ error: "Contest storage is not configured." }, { status: 500 });
   }

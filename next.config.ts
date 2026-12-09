@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     "/api/submit": ["./questions/**/*"],
     "/problems": ["./questions/**/*"],
     "/problems/[slug]": ["./questions/**/*"],
+    "/admin": ["./questions/**/*"],
   },
   turbopack: {
     rules: {

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
 
 type Row = {
   rank: number;
@@ -53,7 +55,15 @@ export function LeaderboardTable() {
             <th className="border-r border-base-300">Rank</th>
             <th className="border-r border-base-300">Name</th>
             <th className="border-r border-base-300">Solved</th>
-            <th className="border-r border-base-300">Penalty</th>
+            <th className="border-r border-base-300">
+              <span
+                className="tooltip tooltip-top cursor-help"
+                data-tip="Minutes from the contest start until the first accept, plus 10 for each wrong submit before it. Bonus problems are not included. A lower number ranks higher."
+              >
+                Penalty
+                <FontAwesomeIcon icon={faCircleInfo} className="ml-1 text-xs opacity-70" />
+              </span>
+            </th>
             <th className="border-r border-base-300">Bonus</th>
           </tr>
         </thead>

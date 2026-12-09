@@ -54,6 +54,7 @@ export function CEditor({
         beforeMount={registerCSuggestions}
         onMount={mount}
         options={{
+          wordWrap: "on",
           fontSize: 16,
           fontFamily: "var(--font-geist-mono), ui-monospace, monospace",
           minimap: { enabled: false },

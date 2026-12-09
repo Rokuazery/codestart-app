@@ -7,6 +7,7 @@ export type ScoreSubmission = {
 
 export type BoardRow = {
   rank: number;
+  id: string;
   name: string;
   solved: number;
   penalty: number;
@@ -58,7 +59,7 @@ export function rankContestants(
       penalty += minutes + wrongBefore * 10;
     }
 
-    return { name: contestant.name, solved, penalty, bonus };
+    return { id: contestant.id, name: contestant.name, solved, penalty, bonus };
   });
 
   scored.sort(

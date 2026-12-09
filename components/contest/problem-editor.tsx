@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { CEditor } from "@/components/contest/c-editor";
 import { readDraft, writeDraft } from "@/components/contest/draft-storage";
 import { SubmitModal } from "@/components/contest/submit-modal";
+import { faPlay } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 
 const STARTER = `#include <stdio.h>
 
@@ -137,10 +139,11 @@ export function ProblemEditor({
       <div className="flex min-h-0 flex-1 flex-col gap-1 rounded-md bg-base-300 p-2 text-sm">
            <div className="flex flex-wrap items-center gap-3">
               <button className="btn btn-primary" type="button" onClick={() => void run()} disabled={pending !== null || remainingRuns === 0}>
-                {pending === "run" ? "Running…" : remainingRuns === null ? "Run" : `Run (${remainingRuns} left)`}
+                  <FontAwesomeIcon icon={faPlay} />
+                {pending === "run" ? "Menjalankan..." : remainingRuns === null ? "Jalankan" : `Jalankan (${remainingRuns} tersisa)`}
               </button>
               <button className="btn" type="button" onClick={askSubmit} disabled={pending !== null || usedCount >= 5}>
-                Submit
+                Kirim
               </button>
               <span className="text-sm ml-auto">
                 percobaan tersisa: {usedCount} / 5
@@ -162,8 +165,8 @@ export function ProblemEditor({
         />
         </div>
       </div>
-      <div className="grid h-56 shrink-0 grid-cols-2 overflow-hidden rounded-md border border-base-300 bg-base-100">
-        <label className="flex min-h-0 flex-col border-r border-base-300">
+      <div className="grid h-56 shrink-0 grid-cols-6 overflow-hidden rounded-md border border-base-300 bg-base-300">
+        <label className="flex min-h-0 flex-col col-span-2 border-r border-gray-600">
           <span className="bg-base-200 px-3 py-1.5 text-sm font-semibold">Input</span>
           <textarea
             className="min-h-0 w-full flex-1 resize-none bg-transparent p-3 font-mono text-sm outline-none"
@@ -172,7 +175,7 @@ export function ProblemEditor({
             onChange={(event) => setStdin(event.target.value)}
           />
         </label>
-        <div className="flex min-h-0 flex-col">
+        <div className="flex min-h-0 col-span-4 flex-col">
           <span className="bg-base-200 px-3 py-1.5 text-sm font-semibold">Output</span>
           <pre className="min-h-0 flex-1 overflow-auto whitespace-pre-wrap p-3 font-mono text-sm">{output}</pre>
         </div>

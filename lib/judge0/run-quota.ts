@@ -1,6 +1,6 @@
 import { createHash, createHmac, timingSafeEqual } from "crypto";
 
-export const RUN_LIMIT = 5;
+export const RUN_LIMIT = 10;
 export const RUN_WINDOW_MS = 5 * 60 * 1000;
 
 export function runLimitMessage(): string {
