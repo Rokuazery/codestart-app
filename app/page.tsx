@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { JoinForm } from "@/components/contest/join-form";
-import { getSession } from "@/lib/contest/session";
+import { openSession } from "@/lib/contest/live-session";
 
 export default function Home() {
   return (
@@ -25,7 +25,7 @@ export default function Home() {
 }
 
 async function HomeGate() {
-  const session = await getSession();
+  const session = await openSession();
   if (session) return <WelcomeMessage name={session.name} />;
   return <JoinForm />;
 }

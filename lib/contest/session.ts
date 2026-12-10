@@ -2,7 +2,18 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
 
 const COOKIE_NAME = "codestart_session";
+const SESSION_MAX_AGE = 60 * 60 * 24 * 30;
 const REJOIN_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+export function sessionCookieOptions(maxAge: number) {
+  return {
+    httpOnly: true,
+    sameSite: "lax" as const,
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge,
+  };
+}
 
 export type Session = {
   id: string;
@@ -90,13 +101,16 @@ export async function setSession(session: Session): Promise<void> {
   const token = signSession(session);
   if (!token) throw new Error("config");
   const jar = await cookies();
-  jar.set(COOKIE_NAME, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30,
-  });
+  jar.set(COOKIE_NAME, token, sessionCookieOptions(SESSION_MAX_AGE));
+}
+
+export async function clearSession(): Promise<void> {
+  const jar = await cookies();
+  jar.set(COOKIE_NAME, "", sessionCookieOptions(0));
+}
+
+export function expiredSessionCookie() {
+  return { name: COOKIE_NAME, options: sessionCookieOptions(0) };
 }
 
 export function contestWindow(now = Date.now()): "open" | "before" | "after" | "unconfigured" {

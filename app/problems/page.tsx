@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
-import { getSession } from "@/lib/contest/session";
+import { openSession } from "@/lib/contest/live-session";
 import { DifficultyBadge } from "@/components/contest/difficulty-badge";
 import { SolvedBadge } from "@/components/contest/solved-badge";
 import { listProblems } from "@/lib/problems/load";
@@ -15,7 +15,7 @@ export default function ProblemsPage() {
 }
 
 async function ProblemsList() {
-  const session = await getSession();
+  const session = await openSession();
   if (!session) redirect("/");
 
   const problems = listProblems();

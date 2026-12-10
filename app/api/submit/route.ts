@@ -1,5 +1,6 @@
 import { retainContestantSources } from "@/lib/contest/admin-board";
-import { contestWindow, getSession } from "@/lib/contest/session";
+import { contestWindow } from "@/lib/contest/session";
+import { requireLiveSession } from "@/lib/contest/live-session";
 import { executeBatch, Judge0Error, verdictFromCases } from "@/lib/judge0/execute";
 import { readHiddenTests } from "@/lib/problems/load";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -8,7 +9,7 @@ const MAX_SOURCE_CHARS = 64 * 1024;
 const SUBMISSION_LIMIT = 5;
 
 export async function POST(request: Request) {
-  const session = await getSession();
+  const session = await requireLiveSession();
   if (!session) return Response.json({ error: "Join the contest first." }, { status: 401 });
 
   const window = contestWindow();

@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { getSession } from "@/lib/contest/session";
+import { requireLiveSession } from "@/lib/contest/live-session";
 import { C_LANGUAGE_ID, executeProgram, Judge0Error } from "@/lib/judge0/execute";
 import {
   RUN_LIMIT,
@@ -53,7 +53,7 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const session = await getSession();
+  const session = await requireLiveSession();
   if (!session) return Response.json({ error: "Join the contest first." }, { status: 401 });
 
   let body: unknown;

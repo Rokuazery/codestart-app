@@ -1,5 +1,6 @@
 import { clearLeaderboardCache } from "@/app/api/leaderboard/route";
 import { isAdmin } from "@/lib/contest/admin";
+import { clearSession } from "@/lib/contest/session";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export async function POST() {
@@ -12,6 +13,7 @@ export async function POST() {
     const { error: contestantError } = await supabase.from("contestants").delete().not("id", "is", null);
     if (contestantError) return Response.json({ error: "Could not clear contestants." }, { status: 502 });
     clearLeaderboardCache();
+    await clearSession();
     return Response.json({ ok: true });
   } catch {
     return Response.json({ error: "Contest storage is not configured." }, { status: 500 });

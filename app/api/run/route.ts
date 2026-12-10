@@ -9,7 +9,7 @@ import {
   runsRemaining,
   signRunQuota,
 } from "@/lib/judge0/run-quota";
-import { getSession } from "@/lib/contest/session";
+import { requireLiveSession } from "@/lib/contest/live-session";
 
 const MAX_SOURCE_CHARS = 64 * 1024;
 const MAX_STDIN_CHARS = 16 * 1024;
@@ -30,7 +30,7 @@ function judgeError(error: unknown, remaining: number): Response {
 }
 
 export async function POST(request: Request) {
-  const session = await getSession();
+  const session = await requireLiveSession();
   if (!session) return Response.json({ error: "Join the contest first." }, { status: 401 });
 
   let body: unknown;

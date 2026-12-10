@@ -5,7 +5,7 @@ import { ProblemEditor } from "@/components/contest/problem-editor";
 import { SampleCase } from "@/components/contest/sample-case";
 import { SolvedBadge } from "@/components/contest/solved-badge";
 import { StatementView } from "@/components/contest/statement-view";
-import { getSession } from "@/lib/contest/session";
+import { openSession } from "@/lib/contest/live-session";
 import { readProblem } from "@/lib/problems/load";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
@@ -19,7 +19,7 @@ export default function ProblemPage({ params }: { params: Promise<{ slug: string
 
 async function ProblemBody({ params }: { params: Promise<{ slug: string }> }) {
 
-  const session = await getSession();
+  const session = await openSession();
   if (!session) redirect("/");
 
   const { slug } = await params;
