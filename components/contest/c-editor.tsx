@@ -4,6 +4,7 @@ import Editor from "@monaco-editor/react";
 import { useEffect, useRef, useState } from "react";
 import type { Monaco } from "@monaco-editor/react";
 import type { editor } from "monaco-editor";
+import { C_EDITOR_THEMES, registerCHighlighting } from "@/components/contest/c-highlight";
 import { registerCSuggestions } from "@/components/contest/c-suggestions";
 
 export function CEditor({
@@ -15,7 +16,7 @@ export function CEditor({
   onChange: (value: string) => void;
   onSave?: (value: string) => void;
 }) {
-  const [theme, setTheme] = useState<"vs" | "vs-dark">("vs");
+  const [theme, setTheme] = useState<(typeof C_EDITOR_THEMES)[keyof typeof C_EDITOR_THEMES]>(C_EDITOR_THEMES.light);
   const saveRef = useRef(onSave);
   saveRef.current = onSave;
 
@@ -30,7 +31,7 @@ export function CEditor({
     const apply = () => {
       const chosen = document.documentElement.getAttribute("data-theme");
       const dark = chosen === "dark" || (chosen !== "light" && media.matches);
-      setTheme(dark ? "vs-dark" : "vs");
+      setTheme(dark ? C_EDITOR_THEMES.dark : C_EDITOR_THEMES.light);
     };
     apply();
     media.addEventListener("change", apply);
@@ -51,7 +52,10 @@ export function CEditor({
         value={value}
         onChange={(next) => onChange(next ?? "")}
         loading={<div className="h-full bg-base-200" />}
-        beforeMount={registerCSuggestions}
+        beforeMount={(monaco) => {
+          registerCHighlighting(monaco);
+          registerCSuggestions(monaco);
+        }}
         onMount={mount}
         options={{
           wordWrap: "on",

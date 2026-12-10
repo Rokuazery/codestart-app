@@ -7,7 +7,7 @@ const KEYWORDS = [
   "sizeof", "static", "struct", "switch", "typedef", "union", "unsigned", "void", "volatile", "while",
 ];
 
-const FUNCTIONS = [
+export const FUNCTIONS = [
   "sprintf", "sscanf", "fprintf", "fscanf", "puts", "fgets", "getchar", "putchar",
   "strlen", "strcmp", "strncmp", "strcpy", "strncpy", "strcat", "strncat", "strchr", "strstr",
   "memcpy", "memset", "memcmp", "malloc", "calloc", "realloc", "free", "atoi", "atof", "abs",
